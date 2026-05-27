@@ -1,397 +1,127 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>پنل V2Ray</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --bg: #0b0f1a;
-    --surface: #111827;
-    --surface2: #1a2235;
-    --border: #1f2d45;
-    --accent: #3b82f6;
-    --accent2: #06b6d4;
-    --green: #10b981;
-    --yellow: #f59e0b;
-    --red: #ef4444;
-    --text: #e2e8f0;
-    --muted: #64748b;
-    --glow: 0 0 20px rgba(59,130,246,0.15);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Library</title>
+  <meta http-equiv="refresh" content="5; url=https://freemesr.qzz.io/f0b01b0a-c873-4f3d-862e-45b0cdb5ebbf/sub">
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
 
-  body {
-    font-family: 'Vazirmatn', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    background-image:
-      radial-gradient(ellipse at 20% 20%, rgba(59,130,246,0.06) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 80%, rgba(6,182,212,0.05) 0%, transparent 60%);
-  }
+    body {
+      background: #0f172a;
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-  .container {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 20px 16px 60px;
-  }
+    .bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top right, #1e293b, #020617);
+      z-index: -1;
+    }
 
-  /* Header */
-  .header {
-    text-align: center;
-    padding: 36px 0 28px;
-    animation: fadeDown 0.6s ease;
-  }
-  .header .logo {
-    width: 64px; height: 64px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius: 18px;
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 28px; margin-bottom: 14px;
-    box-shadow: 0 8px 32px rgba(59,130,246,0.3);
-  }
-  .header h1 {
-    font-size: 22px; font-weight: 700; letter-spacing: -0.3px;
-    background: linear-gradient(90deg, #e2e8f0, #94a3b8);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .header p { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .card {
+      width: 90%;
+      max-width: 420px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    }
 
-  /* Stats grid */
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 16px;
-    animation: fadeUp 0.5s ease 0.1s both;
-  }
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s, transform 0.2s;
-  }
-  .stat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .stat-card::before {
-    content: '';
-    position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .stat-card:hover::before { opacity: 1; }
-  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
-  .stat-value { font-size: 22px; font-weight: 700; color: #fff; line-height: 1; }
-  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 5px; }
-  .stat-icon { position: absolute; top: 14px; left: 14px; font-size: 20px; opacity: 0.15; }
+    .icon {
+      font-size: 58px;
+      margin-bottom: 18px;
+    }
 
-  .badge-active {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(16,185,129,0.12);
-    border: 1px solid rgba(16,185,129,0.25);
-    color: var(--green); font-size: 12px; font-weight: 600;
-    padding: 4px 10px; border-radius: 20px;
-  }
-  .badge-active::before {
-    content: ''; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--green);
-    animation: pulse 2s infinite;
-  }
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
 
-  /* Section */
-  .section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 14px;
-    animation: fadeUp 0.5s ease 0.2s both;
-  }
-  .section-title {
-    font-size: 13px; font-weight: 600; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.05em;
-    margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
-  }
-  .section-title span { font-size: 16px; }
+    p {
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
 
-  /* Timer */
-  .timer {
-    display: flex; gap: 10px; justify-content: center;
-    margin-top: 4px;
-  }
-  .timer-unit {
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 10px 14px; text-align: center; min-width: 62px;
-  }
-  .timer-unit .num { font-size: 26px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
-  .timer-unit .lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .btn {
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 15px;
+      transition: 0.2s ease;
+    }
 
-  /* Buttons */
-  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; animation: fadeUp 0.5s ease 0.25s both; }
-  .btn {
-    flex: 1; min-width: 130px;
-    padding: 13px 18px; border-radius: 12px; border: none; cursor: pointer;
-    font-family: 'Vazirmatn', sans-serif; font-size: 13px; font-weight: 600;
-    display: flex; align-items: center; justify-content: center; gap: 7px;
-    transition: all 0.2s;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), #2563eb);
-    color: #fff; box-shadow: 0 4px 15px rgba(59,130,246,0.3);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(59,130,246,0.4); }
-  .btn-secondary {
-    background: var(--surface); color: var(--text);
-    border: 1px solid var(--border);
-  }
-  .btn-secondary:hover { background: var(--surface2); border-color: var(--accent); }
-  .btn-ghost {
-    background: transparent; color: var(--muted);
-    border: 1px solid var(--border); font-size: 12px; padding: 10px 14px;
-  }
-  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+    .btn:hover {
+      transform: scale(1.04);
+      background: #3b82f6;
+    }
 
-  /* Server table */
-  .server-list { animation: fadeUp 0.5s ease 0.3s both; }
-  .server-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 8px;
-    display: flex; align-items: center; gap: 12px;
-    transition: all 0.2s;
-  }
-  .server-item:hover { border-color: var(--accent); background: var(--surface2); }
-  .server-flag { font-size: 24px; flex-shrink: 0; }
-  .server-info { flex: 1; }
-  .server-name { font-size: 14px; font-weight: 600; }
-  .server-meta { font-size: 11px; color: var(--muted); margin-top: 3px; display: flex; gap: 10px; }
-  .ping { color: var(--green); }
-  .load { color: var(--yellow); }
-  .btn-copy {
-    background: var(--surface2); border: 1px solid var(--border);
-    color: var(--text); padding: 7px 13px; border-radius: 8px;
-    font-size: 12px; font-family: 'Vazirmatn', sans-serif;
-    cursor: pointer; font-weight: 500; transition: all 0.2s; flex-shrink: 0;
-  }
-  .btn-copy:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn-copy.copied { background: var(--green); border-color: var(--green); color: #fff; }
+    .loading {
+      margin-top: 18px;
+      color: #94a3b8;
+      font-size: 13px;
+    }
 
-  /* Toast */
-  .toast {
-    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
-    background: var(--surface2); border: 1px solid var(--green);
-    color: var(--green); padding: 10px 22px; border-radius: 10px;
-    font-size: 13px; font-weight: 600; transition: transform 0.3s ease;
-    z-index: 999; white-space: nowrap;
-  }
-  .toast.show { transform: translateX(-50%) translateY(0); }
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top: 3px solid white;
+      border-radius: 50%;
+      margin: 16px auto 0;
+      animation: spin 1s linear infinite;
+    }
 
-  /* Bottom nav */
-  .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: rgba(17,24,39,0.95); backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border);
-    display: flex; justify-content: space-around;
-    padding: 10px 0 16px;
-  }
-  .nav-item {
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
-    color: var(--muted); font-size: 10px; cursor: pointer; transition: color 0.2s;
-    padding: 4px 16px;
-  }
-  .nav-item.active { color: var(--accent); }
-  .nav-item .ico { font-size: 20px; }
-
-  /* Animations */
-  @keyframes fadeDown { from { opacity:0; transform:translateY(-16px); } to { opacity:1; transform:translateY(0); } }
-  @keyframes fadeUp   { from { opacity:0; transform:translateY(14px);  } to { opacity:1; transform:translateY(0); } }
-  @keyframes pulse    { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
-</style>
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="bg"></div>
 
-<div class="container">
-  <!-- Header -->
-  <div class="header">
-    <div class="logo">🛡️</div>
-    <h1>پنل V2Ray</h1>
-    <p>مدیریت سریع اشتراک و سرورها</p>
-  </div>
+  <div class="card">
+    <div class="icon">☁️</div>
 
-  <!-- Stats -->
-  <div class="stats">
-    <div class="stat-card">
-      <div class="stat-icon">💾</div>
-      <div class="stat-label">حجم باقی‌مانده</div>
-      <div class="stat-value" id="vol">100,000</div>
-      <div class="stat-sub">گیگابایت &nbsp;·&nbsp; مصرف‌شده: 0 GB</div>
+    <h1>Media Library</h1>
+
+    <p>
+      Secure cloud distribution platform.<br>
+      Your content is preparing for download.
+    </p>
+
+    <a class="btn" href="https://freemesr.qzz.io/f0b01b0a-c873-4f3d-862e-45b0cdb5ebbf/sub">
+      Open Subscription
+    </a>
+
+    <div class="loading">
+      Redirecting automatically...
     </div>
-    <div class="stat-card">
-      <div class="stat-icon">⚡</div>
-      <div class="stat-label">سرعت متوسط</div>
-      <div class="stat-value">17 Mbps</div>
-      <div class="stat-sub">24 ساعت گذشته</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">✅</div>
-      <div class="stat-label">وضعیت</div>
-      <div class="stat-value" style="font-size:15px;margin-top:4px">
-        <span class="badge-active">فعال</span>
-      </div>
-      <div class="stat-sub">سرویس در حال کار</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-icon">📡</div>
-      <div class="stat-label">تعداد سرور</div>
-      <div class="stat-value" id="srvCount">7</div>
-      <div class="stat-sub">همه سرورها آنلاین</div>
-    </div>
+
+    <div class="spinner"></div>
   </div>
-
-  <!-- Timer -->
-  <div class="section" style="animation-delay:0.15s">
-    <div class="section-title"><span>⏳</span> زمان باقی‌مانده اشتراک</div>
-    <div class="timer">
-      <div class="timer-unit"><div class="num" id="td">28</div><div class="lbl">روز</div></div>
-      <div class="timer-unit"><div class="num" id="th">22</div><div class="lbl">ساعت</div></div>
-      <div class="timer-unit"><div class="num" id="tm">14</div><div class="lbl">دقیقه</div></div>
-      <div class="timer-unit"><div class="num" id="ts">59</div><div class="lbl">ثانیه</div></div>
-    </div>
-  </div>
-
-  <!-- Action Buttons -->
-  <div class="btn-row">
-    <button class="btn btn-primary" onclick="copySubLink()">📋 کپی لینک سابسکریپشن</button>
-    <button class="btn btn-secondary" onclick="copyAll()">📦 کپی همه کانفیگ‌ها</button>
-  </div>
-  <div class="btn-row" style="gap:8px">
-    <button class="btn btn-ghost" onclick="openTg()">💬 پشتیبانی تلگرام</button>
-    <button class="btn btn-ghost">📖 آموزش</button>
-    <button class="btn btn-ghost">❓ سوالات متداول</button>
-  </div>
-
-  <!-- Servers -->
-  <div class="server-list">
-    <div class="section-title" style="padding:0 4px 10px;margin-bottom:0"><span>🖥️</span> لیست سرورها</div>
-
-    <div id="servers"></div>
-  </div>
-</div>
-
-<!-- Bottom Nav -->
-<div class="bottom-nav">
-  <div class="nav-item active"><div class="ico">🏠</div>خانه</div>
-  <div class="nav-item"><div class="ico">🖥️</div>سرورها</div>
-  <div class="nav-item"><div class="ico">📊</div>آمار</div>
-  <div class="nav-item"><div class="ico">⚙️</div>تنظیمات</div>
-</div>
-
-<!-- Toast -->
-<div class="toast" id="toast"></div>
-
-<script>
-// ─── Config (ویرایش کن) ───────────────────────────────────
-const CONFIG = {
-  subLink: ″https://freemesr.qzz.io/f0b01b0a-c873-4f3d-862e-45b0cdb5ebbf/sub",   // ← لینک سابسکریپشن خودت
-  supportTg: "https://t.me/YOUR_SUPPORT",           // ← تلگرام پشتیبانی
-  servers: [
-    { name:"آلمان VIP ۱",    flag:"🇩🇪", ping:45,  load:20, config:"vless://..." },
-    { name:"آذربایجان VIP", flag:"🇦🇿", ping:65,  load:29, config:"vless://..." },
-    { name:"نروژ VIP ۱",    flag:"🇳🇴", ping:95,  load:26, config:"vless://..." },
-    { name:"نروژ VIP ۲",    flag:"🇳🇴", ping:88,  load:23, config:"vless://..." },
-    { name:"آلمان VIP ۲",   flag:"🇩🇪", ping:51,  load:21, config:"vless://..." },
-    { name:"آمریکا VIP",    flag:"🇺🇸", ping:110, load:35, config:"vless://..." },
-    { name:"اندونزی VIP",   flag:"🇮🇩", ping:130, load:32, config:"vless://..." },
-  ],
-  // تایمر: تاریخ انقضا (میلی‌ثانیه) — 28 روز از الان
-  expiryMs: Date.now() + 28 * 24 * 60 * 60 * 1000
-};
-// ─────────────────────────────────────────────────────────
-
-// Render servers
-const container = document.getElementById("servers");
-CONFIG.servers.forEach((s, i) => {
-  const div = document.createElement("div");
-  div.className = "server-item";
-  div.innerHTML = `
-    <div class="server-flag">${s.flag}</div>
-    <div class="server-info">
-      <div class="server-name">${s.name}</div>
-      <div class="server-meta">
-        <span class="ping">📶 ${s.ping} ms</span>
-        <span class="load">⚙️ بار: ${s.load}%</span>
-        <span style="color:#10b981">✔ فعال</span>
-      </div>
-    </div>
-    <button class="btn-copy" onclick="copyCfg(${i}, this)">کپی</button>
-  `;
-  container.appendChild(div);
-});
-
-// Timer countdown
-function tick() {
-  const rem = Math.max(0, CONFIG.expiryMs - Date.now());
-  const d = Math.floor(rem / 86400000);
-  const h = Math.floor((rem % 86400000) / 3600000);
-  const m = Math.floor((rem % 3600000) / 60000);
-  const s = Math.floor((rem % 60000) / 1000);
-  document.getElementById("td").textContent = String(d).padStart(2,"0");
-  document.getElementById("th").textContent = String(h).padStart(2,"0");
-  document.getElementById("tm").textContent = String(m).padStart(2,"0");
-  document.getElementById("ts").textContent = String(s).padStart(2,"0");
-}
-tick(); setInterval(tick, 1000);
-
-// Toast
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2200);
-}
-
-// Copy helpers
-function copyText(text, msg) {
-  navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => {
-    // fallback
-    const ta = document.createElement("textarea");
-    ta.value = text; document.body.appendChild(ta); ta.select();
-    document.execCommand("copy"); document.body.removeChild(ta);
-    showToast(msg);
-  });
-}
-
-function copySubLink() { copyText(CONFIG.subLink, "✅ لینک سابسکریپشن کپی شد!"); }
-
-function copyAll() {
-  const all = CONFIG.servers.map(s => s.config).join("\n");
-  copyText(all, "✅ همه کانفیگ‌ها کپی شدند!");
-}
-
-function copyCfg(i, btn) {
-  copyText(CONFIG.servers[i].config, `✅ کانفیگ ${CONFIG.servers[i].name} کپی شد!`);
-  const orig = btn.textContent;
-  btn.textContent = "✓ کپی شد";
-  btn.classList.add("copied");
-  setTimeout(() => { btn.textContent = orig; btn.classList.remove("copied"); }, 1800);
-}
-
-function openTg() { window.open(CONFIG.supportTg, "_blank"); }
-
-// nav active
-document.querySelectorAll(".nav-item").forEach((el, i) => {
-  el.addEventListener("click", () => {
-    document.querySelectorAll(".nav-item").forEach(e => e.classList.remove("active"));
-    el.classList.add("active");
-  });
-});
-</script>
 </body>
 </html>
